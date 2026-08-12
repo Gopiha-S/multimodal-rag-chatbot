@@ -1,0 +1,46 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+pydantic>=2.9.2
+pydantic-settings>=2.5.2
+python-multipart>=0.0.9
+
+# Embedding models
+# NOTE: transformers v5.0 (Jan 2026) changed get_text_features()/
+# get_image_features()/get_audio_features() to return a
+# BaseModelOutputWithPooling object instead of a raw tensor, which breaks
+# this project's embedding code (written against the pre-5.0 API). Pinning
+# below 5.0 until the embedders are migrated to the new .pooler_output
+# access pattern.
+torch>=2.4.1
+transformers>=4.44.2,<5.0.0
+# sentence-transformers removed — text embedding now uses Gemini's
+# embed_content API (gemini-embedding-001) via services/gemini_client.py
+sentencepiece>=0.2.0
+protobuf>=4.25.0
+librosa>=0.10.2
+Pillow>=10.4.0
+
+# Vector store
+faiss-cpu>=1.8.0.post1
+
+# PDF/audio understanding + chat generation via Gemini
+# NOTE: using the new `google-genai` SDK, not the deprecated
+# `google-generativeai` package. The old SDK's discovery-based REST client
+# does not correctly support Google's newer "AQ." format API keys
+# (rolled out June 2026) — you'll get a false "API key not valid" error
+# even with a correct, working key. The new SDK handles this natively.
+google-genai
+
+# Link extraction
+httpx>=0.27.2
+beautifulsoup4>=4.12.3
+youtube-transcript-api>=1.2.4
+
+# Image generation via Hugging Face Inference Providers (auto-routing client)
+huggingface_hub>=0.27.0
+
+# PDF generation (create downloadable PDFs from generated text content)
+reportlab>=4.2.0
+
+# Local PDF text extraction
+pypdf>=5.0.0

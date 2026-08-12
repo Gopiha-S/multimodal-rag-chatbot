@@ -1,0 +1,22 @@
+# Environment secrets — NEVER commit these
+backend/.env
+*.env
+!.env.example
+
+# Python
+backend/venv/
+__pycache__/
+*.pyc
+
+# Node/Next.js
+frontend/node_modules/
+frontend/.next/
+
+# Generated data
+data/
+*.sqlite3
+*.index
+*.pkl
+
+# IDE
+.vscode/
