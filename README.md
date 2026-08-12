@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Multimodal RAG Chatbot
 
 Cross-modal retrieval-augmented chatbot supporting image, audio, video, PDF,
@@ -144,3 +145,6 @@ docker-compose up --build
 4. **Metadata store** uses SQLite for simplicity; swap for Postgres +
    async SQLAlchemy (matching your Talent Signal setup) for concurrent
    multi-user load.
+=======
+# multimodal-rag-chatbot
+>>>>>>> 8576ccdcaa52582b32eb10a1a6d218011845a329
